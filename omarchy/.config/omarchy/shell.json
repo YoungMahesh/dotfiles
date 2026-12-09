@@ -36,6 +36,9 @@
           "verticalFormat": "HH\n—\nmm"
         },
         {
+          "id": "omarchy.elsewhen"
+        },
+        {
           "id": "screenshot",
           "type": "command",
           "exec": "echo '📷'",
@@ -82,5 +85,8 @@
       ]
     }
   },
-  "plugins": []
+  "plugins": [],
+  "disabledPlugins": [
+    "omarchy.dock"
+  ]
 }

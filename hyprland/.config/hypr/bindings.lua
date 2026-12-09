@@ -99,7 +99,6 @@ o.bind("ALT + F", "Omarchy menu", "omarchy-menu toggle root")
 
 -- Logitech MX Keys examples:
 -- o.bind("SUPER + SHIFT + S", nil, "omarchy-capture-screenshot")
--- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, "omarchy-shell shell toggle omarchy.emojis")
 
 -- ------move forward and backward to windows within same workspace ------
@@ -112,5 +111,13 @@ hl.bind("ALT + SHIFT + TAB", hl.dsp.window.cycle_next({ next = false }))
 hl.bind("ALT + m", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
 -- ----------------- dictation --------------------------
+-- if you get error: Error: Voxtype daemon is not running, then use:
+-- systemctl --user restart voxtype
 o.bind("CTRL+0", "Toggle dictation", "voxtype record toggle")
- 
+
+-- Dictation keys from before Alt + Space and Right Alt became the defaults.
+-- Remove these lines to give the keys back to applications.
+if o.dictation_installed and o.dictation_installed() then
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
+end

@@ -1,5 +1,6 @@
 {
   "bar": {
+    "background": "glassy",
     "centerAnchor": "omarchy.clock",
     "layout": {
       "center": [
@@ -80,8 +81,7 @@
       ],
       "tray": []
     },
-    "position": "bottom",
-    "transparent": false
+    "position": "bottom"
   },
   "dock": {
     "pinned": [
@@ -101,6 +101,10 @@
     "lock": 300,
     "screensaver": 150
   },
-  "plugins": [],
+  "plugins": [
+    {
+      "id": "io.voxtype.settings"
+    }
+  ],
   "version": 1
 }

@@ -113,6 +113,8 @@ hl.bind("ALT + m", hl.dsp.window.fullscreen({ mode = "maximized", action = "togg
 -- ----------------- dictation --------------------------
 -- if you get error: Error: Voxtype daemon is not running, then use:
 -- systemctl --user restart voxtype
+-- automatically start Voxtype whenever you log in
+-- systemctl --user enable --now voxtype
 o.bind("CTRL+0", "Toggle dictation", "voxtype record toggle")
 
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.

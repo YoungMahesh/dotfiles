@@ -37,12 +37,6 @@
 //     "bindings": {
 ///     },
 //   },
-//   // {
-//   //   "context": "(vim_mode == normal)",
-//   //   "bindings": {
-//   //     "n": "search::SelectNextMatch",
-//   //   },
-//   // },
 //   {
 //     "context": "((os != macos && Editor) && (edit_prediction && (showing_completions || in_leading_whitespace)))",
 //     "bindings": {
@@ -107,10 +101,13 @@
       //  ctrl-c: stop process
     },
   },
-  {
-    "context": "vim_mode == normal",
-    "bindings": {},
-  },
+  // {
+  //  "context": "Pane",
+  //  "unbind": {
+  //    "f3": "search::SelectNextMatch",
+  //    "shift-f3": "search::SelectPreviousMatch",
+  //  },
+  // },
   {
     "context": "(vim_mode == normal && Editor)",
     "bindings": {
@@ -156,7 +153,7 @@
       "a": "vim::ScrollUp",
       ";": "vim::ScrollDown",
       "'": "vim::EndOfLine",
-      ".": "vim::RepeatFind"
+      ".": "vim::RepeatFind",
     },
   },
   {

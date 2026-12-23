@@ -104,22 +104,32 @@ o.bind("ALT + F", "Omarchy menu", "omarchy-menu toggle root")
 -- ------move forward and backward to windows within same workspace ------
 hl.unbind("ALT + TAB")
 hl.unbind("ALT + SHIFT + TAB")
-hl.bind("ALT + TAB", hl.dsp.window.cycle_next())
-hl.bind("ALT + SHIFT + TAB", hl.dsp.window.cycle_next({ next = false }))
+hl.bind("ALT + Tab",
+  hl.dsp.window.cycle_next({ next = true, tiled = true })
+)
+hl.bind("ALT + SHIFT + Tab",
+  hl.dsp.window.cycle_next({ next = false, tiled = true })
+)
 
 -- Toggle between Fullscreen (single window) and Tiled (all windows visible)
 hl.bind("ALT + m", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
 -- ----------------- dictation --------------------------
+-- execute:
+-- wispr-flow
+--
+-- Disable default Right Alt dictation
+hl.unbind("ALT + Alt_R")
 -- if you get error: Error: Voxtype daemon is not running, then use:
 -- systemctl --user restart voxtype
 -- automatically start Voxtype whenever you log in
 -- systemctl --user enable --now voxtype
-o.bind("CTRL+0", "Toggle dictation", "voxtype record toggle")
+-- systemctl --user is-enabled voxtype
+-- o.bind("CTRL+0", "Toggle dictation", "voxtype record toggle")
 
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
-if o.dictation_installed and o.dictation_installed() then
-  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
-  o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
-end
+-- if o.dictation_installed and o.dictation_installed() then
+--   o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+--   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
+-- end

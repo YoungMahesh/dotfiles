@@ -8,9 +8,15 @@ hl.config({
     gaps_out = 0,
     border_size = 0,
 
-    -- Change to niri-like side-scrolling layout.
-    -- layout = "scrolling",
+    -- shortcut: windows+l to move to next layout (rotate through layouts)
+    -- Three layouts: floating, scrolling, dwindle (tiling)
+    -- dwindle (Tiling): Every window on the workspace remains visible at all times with zero overlap. The first window fills the screen, the second splits it in half, the third splits one of those halves again, and so on—shrinking windows down as more are added. Tiled windows do not display a titlebar.
     layout = "dwindle", -- tiles all windows on screen simultaneously
+    -- floating: Windows open at their own size, overlap freely, and can be dragged and resized manually anywhere on the workspace. Every floating window gets a themed titlebar with minimize, maximize, tile, and close buttons.
+    -- layout = "floating", -- overlap freely, can be dragged
+    -- scrolling: Each new window opens as a column (roughly half the screen wide by default) right after the currently focused window, extending past the edge of the display. Moving focus off-screen smoothly slides the strip so windows stay at a readable width.
+    --    `Super + Left/Right` moves focus one column at a time and scrolls the strip as needed;
+    -- layout = "scrolling", -- new window opens as column
   },
 })
 

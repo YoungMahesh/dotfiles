@@ -104,6 +104,8 @@ o.bind("ALT + F", "Omarchy menu", "omarchy-menu toggle root")
 -- ------move forward and backward to windows within same workspace ------
 hl.unbind("ALT + TAB")
 hl.unbind("ALT + SHIFT + TAB")
+-- if you want to execute it through terminal, you can use:
+-- hyprctl dispatch 'hl.dsp.window.cycle_next({ next = true, tiled = true })'
 hl.bind("ALT + Tab",
   hl.dsp.window.cycle_next({ next = true, tiled = true })
 )
@@ -115,11 +117,11 @@ hl.bind("ALT + SHIFT + Tab",
 hl.bind("ALT + m", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
 -- ----------------- dictation --------------------------
--- execute:
--- wispr-flow
---
--- Disable default Right Alt dictation
-hl.unbind("ALT + Alt_R")
+-- Whispr Flow (subscription-based, processing: cloud)
+-- launch app through CLI: wispr-flow
+-- dictation keymap: ctrl+space(hold or double-tap)
+
+-- VoxType (free, processing: local-hardware)
 -- if you get error: Error: Voxtype daemon is not running, then use:
 -- systemctl --user restart voxtype
 -- automatically start Voxtype whenever you log in
@@ -127,9 +129,11 @@ hl.unbind("ALT + Alt_R")
 -- systemctl --user is-enabled voxtype
 -- o.bind("CTRL+0", "Toggle dictation", "voxtype record toggle")
 
--- Dictation keys from before Alt + Space and Right Alt became the defaults.
--- Remove these lines to give the keys back to applications.
--- if o.dictation_installed and o.dictation_installed() then
---   o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
---   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
--- end
+-- ----------------- disable defaults --------------------------
+-- Minimize window to the dock
+-- Disable reason: not-needed
+hl.unbind("SUPER", "M")
+
+-- default Right Alt dictation
+-- using 'wispr-flow' dictation
+hl.unbind("ALT + Alt_R")

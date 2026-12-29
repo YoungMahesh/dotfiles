@@ -13,5 +13,5 @@ CHROME_COUNT=$(hyprctl -j clients | jq '
 
 # Launch Chrome only if no Chrome window exists
 if [ "$CHROME_COUNT" -eq 0 ]; then
-    google-chrome-stable --new-window --profile-directory="Default" "https://chatgpt.com"
+    google-chrome-stable --new-window --profile-directory="Default" "https://gemini.google.com/app"
 fi
